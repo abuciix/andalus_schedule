@@ -1,0 +1,27 @@
+// SQLite for local development — zero setup, one file, works immediately.
+//
+// For real deployment (Vercel, etc.), SQLite's local file won't persist
+// reliably across serverless invocations. Switch to Postgres before going
+// live: create a free database at neon.tech or supabase.com, then change
+// `provider` below to "postgresql" and set DATABASE_URL in your host's
+// environment variables to the connection string they give you. No other
+// code changes are needed — Prisma abstracts the rest.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id           String   @id // the project code, e.g. "BOLE-2026" — chosen by the author
+  passcodeHash String? // bcrypt hash; null = no lock, anyone with the link can edit
+  tasksJson    String // JSON-encoded array of task records (see lib/scheduleEngine.js)
+  kickoff      String // ISO date string, e.g. "2026-08-03"
+  infoJson     String // JSON-encoded letterhead fields (project name, signatures, etc.)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
