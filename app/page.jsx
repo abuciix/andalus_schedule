@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { isValidProjectId, slugify } from "@/lib/scheduleEngine";
+import { AndalusLogo } from "@/lib/icons";
 
 export default function Home() {
   const router = useRouter();
@@ -52,6 +53,7 @@ export default function Home() {
   return (
     <div style={styles.shell}>
       <div style={styles.card}>
+        <AndalusLogo height={40} />
         <div style={styles.title}>Project Schedule Tracker</div>
 
         <div style={styles.tabRow}>
@@ -130,15 +132,80 @@ export default function Home() {
 }
 
 const styles = {
-  shell: { height: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#EAF0F5", fontFamily: "sans-serif" },
-  card: { background: "#fff", border: "1px solid #C6D6E2", borderRadius: "6px", padding: "36px 40px", width: "360px", textAlign: "center" },
-  title: { fontSize: "18px", fontWeight: 700, marginBottom: "12px", color: "#142B45" },
-  tabRow: { display: "flex", border: "1px solid #C6D6E2", borderRadius: "4px", overflow: "hidden", marginBottom: "14px" },
-  tabBtn: { flex: 1, fontSize: "11px", background: "#fff", color: "#4E6B84", border: "none", padding: "9px 6px", cursor: "pointer" },
+  shell: {
+    height: "100vh",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    background: "#EAF0F5",
+    fontFamily: "'IBM Plex Sans', sans-serif",
+    color: "#142B45",
+  },
+  card: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "10px",
+    background: "#fff",
+    border: "1px solid #C6D6E2",
+    borderRadius: "6px",
+    padding: "36px 40px",
+    width: "360px",
+    boxShadow: "0 10px 30px rgba(20,43,69,0.08)",
+    textAlign: "center",
+  },
+  title: {
+    fontFamily: "'Space Grotesk', sans-serif",
+    fontSize: "18px",
+    fontWeight: 700,
+    marginTop: "6px",
+    color: "#142B45",
+  },
+  tabRow: {
+    display: "flex",
+    width: "100%",
+    border: "1px solid #C6D6E2",
+    borderRadius: "4px",
+    overflow: "hidden",
+    margin: "14px 0 12px",
+  },
+  tabBtn: {
+    flex: 1,
+    fontFamily: "'IBM Plex Mono', monospace",
+    fontSize: "11px",
+    letterSpacing: "0.02em",
+    background: "#fff",
+    color: "#4E6B84",
+    border: "none",
+    padding: "9px 6px",
+    cursor: "pointer",
+  },
   tabBtnActive: { background: "#142B45", color: "#fff" },
-  subtitle: { fontSize: "12px", color: "#4E6B84", lineHeight: 1.5, marginBottom: "12px" },
-  input: { width: "100%", fontSize: "13px", textAlign: "center", padding: "10px", border: "1px solid #C6D6E2", borderRadius: "3px", boxSizing: "border-box" },
-  hint: { fontSize: "10px", color: "#7F97AC", marginTop: "8px" },
-  error: { fontSize: "11px", color: "#C0392B", marginTop: "8px" },
-  button: { width: "100%", marginTop: "14px", fontSize: "13px", fontWeight: 600, background: "#C0392B", color: "#fff", border: "none", borderRadius: "3px", padding: "10px", cursor: "pointer" },
+  subtitle: { fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "12px", color: "#4E6B84", lineHeight: 1.5, marginBottom: "6px" },
+  input: {
+    width: "100%",
+    fontFamily: "'IBM Plex Mono', monospace",
+    fontSize: "14px",
+    textAlign: "center",
+    padding: "10px",
+    border: "1px solid #C6D6E2",
+    borderRadius: "3px",
+    boxSizing: "border-box",
+  },
+  hint: { fontFamily: "'IBM Plex Mono', monospace", fontSize: "10px", color: "#7F97AC", marginTop: "10px", lineHeight: 1.5 },
+  error: { fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", color: "#C0392B", marginTop: "8px" },
+  button: {
+    width: "100%",
+    marginTop: "14px",
+    fontFamily: "'IBM Plex Mono', monospace",
+    fontSize: "13px",
+    fontWeight: 600,
+    letterSpacing: "0.04em",
+    background: "#C0392B",
+    color: "#fff",
+    border: "none",
+    borderRadius: "3px",
+    padding: "10px",
+    cursor: "pointer",
+  },
 };
