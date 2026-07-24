@@ -62,20 +62,18 @@ passcode check happened entirely in the browser.
 
 ## Deploying for real
 
-1. Create a free Postgres database at [neon.tech](https://neon.tech) or
-   [supabase.com](https://supabase.com) — copy the connection string they
-   give you.
-2. In `prisma/schema.prisma`, change `provider = "sqlite"` to
-   `provider = "postgresql"`.
-3. Push this project to a GitHub repo.
-4. Import it into Vercel (you already have the Vercel connector set up).
-   Add two environment variables in Vercel's project settings:
-   - `DATABASE_URL` — the Postgres connection string from step 1
-   - `SESSION_SECRET` — a long random string (`openssl rand -hex 32`)
-5. Deploy. Run `npx prisma migrate deploy` once against the production
-   database (Vercel's build step can do this automatically if you add
-   `npx prisma migrate deploy &&` to the start of the `build` script in
-   `package.json`).
+This is already wired up for production:
+
+- `prisma/schema.prisma` uses `provider = "postgresql"`.
+- The `build` script runs `prisma migrate deploy` before `next build`, so
+  pushing a new migration file applies it automatically on the next deploy.
+
+To deploy: import this repo into Vercel and set three environment
+variables in the project settings:
+- `DATABASE_URL` — a Postgres connection string (e.g. from
+  [neon.tech](https://neon.tech) or [supabase.com](https://supabase.com))
+- `SESSION_SECRET` — a long random string (`openssl rand -hex 32`)
+- `MASTER_PASSCODE` — the passcode your team uses to create new projects
 
 ## Project structure
 

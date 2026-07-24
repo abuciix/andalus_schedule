@@ -1,18 +1,9 @@
-// SQLite for local development — zero setup, one file, works immediately.
-//
-// For real deployment (Vercel, etc.), SQLite's local file won't persist
-// reliably across serverless invocations. Switch to Postgres before going
-// live: create a free database at neon.tech or supabase.com, then change
-// `provider` below to "postgresql" and set DATABASE_URL in your host's
-// environment variables to the connection string they give you. No other
-// code changes are needed — Prisma abstracts the rest.
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
