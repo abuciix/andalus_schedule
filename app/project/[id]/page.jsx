@@ -316,6 +316,11 @@ export default function ProjectPage({ params }) {
           .lh-field, input, select, textarea { border-color: #C6D6E2 !important; }
           body { background: #fff !important; }
         }
+
+        @media (max-width: 640px) {
+          .phase-header-sticky, .table-header-sticky { position: static !important; }
+          .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
       `}</style>
 
       {/* ============================= LETTERHEAD ============================= */}
@@ -499,6 +504,7 @@ export default function ProjectPage({ params }) {
               </div>
 
               <div style={styles.tableWrap}>
+              <div className="table-scroll">
                 <div className="table-header-sticky" style={styles.tableHeaderRow}>
                   <div style={{ ...styles.col, padding: colW.pad, width: colW.id }}>ID</div>
                   <div style={{ ...styles.col, padding: colW.pad, flex: "1 1 220px", minWidth: colW.descMin }}>Task</div>
@@ -600,6 +606,7 @@ export default function ProjectPage({ params }) {
                     <IconPlus size={11} /> Add Task to {PHASE_LABELS[phase]}
                   </button>
                 )}
+              </div>
               </div>
             </div>
           );
@@ -722,7 +729,7 @@ const styles = {
   docMetaLabel: { fontFamily: "'IBM Plex Mono', monospace", fontSize: "9px", color: "#4E6B84", letterSpacing: "0.06em" },
   docMetaInput: { width: "72px", fontSize: "10px", textAlign: "right" },
   lhDivider: { height: "1px", background: "#C6D6E2", margin: "10px 0" },
-  lhGrid: { display: "grid", gridTemplateColumns: "repeat(3, minmax(140px, 1fr))", columnGap: "20px", rowGap: "8px" },
+  lhGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", columnGap: "20px", rowGap: "8px" },
   lhGridCell: { display: "flex", flexDirection: "column", gap: "2px" },
   lhLabel: { fontFamily: "'IBM Plex Mono', monospace", fontSize: "9px", letterSpacing: "0.07em", color: "#4E6B84" },
   signatureRow: { display: "flex", gap: "40px", flexWrap: "wrap" },
